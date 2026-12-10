@@ -149,7 +149,7 @@
       "name": "¿Cuánto se puede ahorrar con el régimen fiscal canario?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El ahorro fiscal puede ser muy significativo. Una empresa registrada en la ZEC tributa al 4% frente al 25% general (ahorro de 21 puntos porcentuales en IS). Combinando ZEC, RIC y DIC, algunas empresas pueden reducir su carga fiscal en más de un 80%. El ahorro exacto depende de la estructura, facturación e inversiones de cada empresa."
+        "text": "El ahorro fiscal puede ser muy significativo. Una empresa registrada en la ZEC tributa al 4% frente al 25% general (ahorro de 21 puntos porcentuales en IS). En estructuras concretas, cumpliendo sustancia económica, empleo e inversión, la combinación de ZEC, RIC y DIC puede reducir mucho la carga fiscal efectiva. El resultado depende de la base acogible a cada figura, de sus límites y, en grupos de gran dimensión, del impuesto complementario mínimo global del 15% (Pilar Dos); no es general ni garantizado y requiere un estudio previo de viabilidad."
       }
     },
     {
@@ -173,7 +173,7 @@
       "name": "¿Qué es la Deducción por Inversiones (DIC) en Canarias?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La Deducción por Inversiones en Canarias (DIC) permite aplicar deducciones adicionales de hasta el 25% sobre inversiones en activos fijos nuevos en las Islas Canarias. Se suma a otras ventajas como la RIC y la ZEC, permitiendo una optimización fiscal global muy relevante para empresas que invierten en el archipiélago."
+        "text": "La Deducción por Inversiones en Canarias (DIC), regulada en el art. 94 de la Ley 20/1991, parte de un porcentaje general del 25% sobre inversiones en activos fijos nuevos realizadas y mantenidas en Canarias; otras modalidades de deducción aplican tipos incrementados respecto del régimen general. Todas están sujetas a límites sobre la cuota líquida y son incompatibles con la RIC para los mismos bienes (art. 27.12 de la Ley 19/1994). El porcentaje aplicable depende del tipo de inversión y debe comprobarse en cada caso."
       }
     }
   ]
@@ -186,7 +186,7 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#04060d;--gold:#c9a84c;--gold2:#e8c96a;
-  --text:#f0ede8;--muted:#6a7d9a;--border:rgba(201,168,76,0.12);
+  --text:#f0ede8;--muted:#8496b3;--border:rgba(201,168,76,0.12);
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none}
@@ -460,6 +460,15 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
   opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;
 }
 .mobile-menu.open{opacity:1;visibility:visible}
+/* auditoría 12/2026 */
+[id]{scroll-margin-top:96px}
+.mobile-menu{background:#04060d}
+.zec-window{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:9px 16px;border:1px solid rgba(201,168,76,.45);background:rgba(201,168,76,.10);color:var(--gold2);font-size:12px;letter-spacing:.4px;text-decoration:none;line-height:1.4;transition:background .3s}
+.zec-window:hover{background:rgba(201,168,76,.18)}
+.zec-window .zw-dot{width:7px;height:7px;border-radius:50%;background:var(--gold2);flex-shrink:0}
+.ct-hours{color:var(--muted);font-size:14px;margin-top:28px}
+.ct-form-btn{display:inline-block;margin-top:20px}
+@media(max-width:768px){.zec-window{font-size:11px;padding:8px 12px}footer{padding-bottom:110px}}
 .mobile-menu a{
   font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;
   color:var(--text);text-decoration:none;letter-spacing:2px;
@@ -609,6 +618,7 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
   <div class="hero-orb hero-orb-1"></div>
   <div class="hero-orb hero-orb-2"></div>
   <div class="hero-content">
+    <a class="zec-window" id="zecWindow" href="/blog/zec-zona-especial-canaria/"><span class="zw-dot"></span><span data-i18n="zec.window">Ventana ZEC: la autorización de inscripción debe ser expresa antes del 31/12/2026</span> <span class="zw-arrow">→</span></a>
     <div class="hero-badge" id="heroBadge">
       <span class="badge-dot"></span>
       <span data-i18n="hero.badge">Régimen Fiscal Exclusivo · Islas Canarias · UE</span>
@@ -627,7 +637,7 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
     </div>
     <div class="hero-trust" id="heroTrust">
       <div class="trust-item"><span class="trust-icon">✓</span><span data-i18n="trust.2">Primera consulta gratuita</span></div>
-      <div class="trust-item"><span class="trust-icon">✓</span><span data-i18n="trust.3">+20 años de experiencia</span></div>
+      <div class="trust-item"><span class="trust-icon">✓</span><span data-i18n="trust.3">+30 años de experiencia</span></div>
     </div>
   </div>
   <div class="hero-scroll"><span class="scroll-txt" data-i18n="scroll">Descubrir</span><div class="scroll-track"><div class="scroll-thumb"></div></div></div>
@@ -639,10 +649,10 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
 <!-- STATS -->
 <div class="stats-section">
   <div class="stats-grid">
-    <div class="stat-item rv"><div class="stat-num" data-target="30" data-suffix="+">0</div><div class="stat-label" data-i18n="stat.1">Más de 30 años de experiencia</div></div>
-    <div class="stat-item rv d1"><div class="stat-num" data-target="350" data-suffix="+">0</div><div class="stat-label" data-i18n="stat.2">Clientes satisfechos</div></div>
-    <div class="stat-item rv d2"><div class="stat-num" data-target="9" data-suffix="M€">0</div><div class="stat-label" data-i18n="stat.3">Millones optimizados</div></div>
-    <div class="stat-item rv d3"><div class="stat-num" data-target="98" data-suffix="%">0</div><div class="stat-label" data-i18n="stat.4">Tasa de satisfacción</div></div>
+    <div class="stat-item rv"><div class="stat-num" data-target="30" data-suffix="+">30+</div><div class="stat-label" data-i18n="stat.1">Más de 30 años de experiencia</div></div>
+    <div class="stat-item rv d1"><div class="stat-num" data-target="350" data-suffix="+">350+</div><div class="stat-label" data-i18n="stat.2">Clientes satisfechos</div></div>
+    <div class="stat-item rv d2"><div class="stat-num" data-target="9" data-suffix="M€">9M€</div><div class="stat-label" data-i18n="stat.3">Millones optimizados</div></div>
+    <div class="stat-item rv d3"><div class="stat-num" data-target="98" data-suffix="%">98%</div><div class="stat-label" data-i18n="stat.4">Tasa de satisfacción</div></div>
   </div>
 </div>
 
@@ -702,7 +712,7 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
     <ul class="ref-features rv d2">
       <li class="ref-feat"><div class="ref-dot"></div><div><div class="ref-ft" data-i18n="ref.f1.title">Zona Especial Canaria (ZEC)</div><div class="ref-fd" data-i18n="ref.f1.desc">Tipo del 4% en Impuesto de Sociedades. Uno de los regímenes más ventajosos de la UE.</div></div><div class="ref-pct">4%</div></li>
       <li class="ref-feat"><div class="ref-dot"></div><div><div class="ref-ft" data-i18n="ref.f2.title">Reserva para Inversiones (RIC)</div><div class="ref-fd" data-i18n="ref.f2.desc">Reducción de hasta el 90% de los beneficios no distribuidos destinados a inversiones en Canarias.</div></div><div class="ref-pct">90%</div></li>
-      <li class="ref-feat"><div class="ref-dot"></div><div><div class="ref-ft" data-i18n="ref.f3.title">Deducción por Inversiones (DIC)</div><div class="ref-fd" data-i18n="ref.f3.desc">Deducciones adicionales de hasta el 25% sobre inversiones en activos nuevos.</div></div><div class="ref-pct">25%</div></li>
+      <li class="ref-feat"><div class="ref-dot"></div><div><div class="ref-ft" data-i18n="ref.f3.title">Deducción por Inversiones (DIC)</div><div class="ref-fd" data-i18n="ref.f3.desc">Porcentaje general del 25% sobre inversiones en activos fijos nuevos, con límites sobre la cuota; otras modalidades, con tipos incrementados.</div></div><div class="ref-pct">25%</div></li>
       <li class="ref-feat"><div class="ref-dot"></div><div><div class="ref-ft" data-i18n="ref.f4.title">IGIC vs IVA</div><div class="ref-fd" data-i18n="ref.f4.desc">Tipo general del 7% frente al 21% peninsular. Gestión especializada de todas sus particularidades.</div></div><div class="ref-pct">7%</div></li>
     </ul>
   </div>
@@ -801,10 +811,12 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
     <div>
       <div class="rv"><p class="s-label" data-i18n="ct.label">Contacto</p><h2 class="s-title" data-i18n="ct.title">Hablemos de<br><strong>tu fiscalidad</strong></h2></div>
       <div class="contact-info">
-        <div class="ci rv d1"><div class="ci-icon">✉</div><div><div class="ci-label" data-i18n="ct.email">Email</div><div class="ci-val"><a href="mailto:fiscal@alfiscocanaria.com" style="color:var(--gold);text-decoration:none">fiscal@alfiscocanaria.com</a></div></div></div>
-        <div class="ci rv d2"><div class="ci-icon">☎</div><div><div class="ci-label" data-i18n="ct.phone">Teléfono</div><div class="ci-val"><a href="tel:+34928381131" style="color:var(--text);text-decoration:none">+34 928 381 131</a></div></div></div>
-        <div class="ci rv d3"><div class="ci-icon">⌖</div><div><div class="ci-label" data-i18n="ct.addr">Dirección</div><div class="ci-val"><a href="https://maps.google.com/?q=Calle+Triana+104+Las+Palmas+de+Gran+Canaria" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none">Calle Triana, 104, 3º B<br>35002 Las Palmas de Gran Canaria</a></div></div></div>
+        <div class="ci rv d1"><div class="ci-icon" aria-hidden="true">✉&#xFE0E;</div><div><div class="ci-label" data-i18n="ct.email">Email</div><div class="ci-val"><a href="mailto:fiscal@alfiscocanaria.com" style="color:var(--gold);text-decoration:none">fiscal@alfiscocanaria.com</a></div></div></div>
+        <div class="ci rv d2"><div class="ci-icon" aria-hidden="true">☎&#xFE0E;</div><div><div class="ci-label" data-i18n="ct.phone">Teléfono</div><div class="ci-val"><a href="tel:+34928381131" style="color:var(--text);text-decoration:none">+34 928 381 131</a></div></div></div>
+        <div class="ci rv d3"><div class="ci-icon" aria-hidden="true">⌖</div><div><div class="ci-label" data-i18n="ct.addr">Dirección</div><div class="ci-val"><a href="https://maps.google.com/?q=Calle+Triana+104+Las+Palmas+de+Gran+Canaria" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none">Calle Triana, 104, 3º B<br>35002 Las Palmas de Gran Canaria</a></div></div></div>
       </div>
+      <p class="ct-hours rv" data-i18n="ct.hours">Horario: lunes a viernes, de 9:00 a 18:00 (hora de Canarias)</p>
+      <a href="/contacto/" class="btn-gold ct-form-btn rv" data-i18n="ct.form">Escríbanos por el formulario →</a>
     </div>
   </div>
 </section>
@@ -828,6 +840,7 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
 const T = {
   es: {
     'nav.forwho':'Para quién','nav.services':'Servicios','nav.ref':'REF Canarias','nav.contact':'Contacto','nav.cta':'Consulta Gratuita','nav.blog':'Blog',
+    'zec.window':'Ventana ZEC: la autorización de inscripción debe ser expresa antes del 31/12/2026',
     'hero.badge':'Régimen Fiscal Exclusivo · Islas Canarias · UE',
     'hero.l1':'Fiscalidad inteligente','hero.l2':'para emprendedores','hero.l3':'globales',
     'hero.sub':'Canarias ofrece uno de los regímenes fiscales más ventajosos de Europa. Te ayudamos a instalarte, optimizar impuestos y crecer — sin importar de dónde seas.',
@@ -850,7 +863,7 @@ const T = {
     'ref.tag':'Especialidad Exclusiva','ref.title':'El <strong>Régimen Fiscal</strong> de Canarias, nuestra ventaja','ref.body':'Las Islas Canarias disfrutan de un régimen fiscal único en Europa. Conocer y aplicar estas ventajas puede suponer un ahorro muy significativo para tu empresa.',
     'ref.f1.title':'Zona Especial Canaria (ZEC)','ref.f1.desc':'Tipo del 4% en IS. Uno de los regímenes más ventajosos de la UE.',
     'ref.f2.title':'Reserva para Inversiones (RIC)','ref.f2.desc':'Reducción de hasta el 90% de los beneficios no distribuidos destinados a inversiones en Canarias.',
-    'ref.f3.title':'Deducción por Inversiones (DIC)','ref.f3.desc':'Deducciones adicionales de hasta el 25% sobre inversiones en activos nuevos.',
+    'ref.f3.title':'Deducción por Inversiones (DIC)','ref.f3.desc':'Porcentaje general del 25% sobre inversiones en activos fijos nuevos, con límites sobre la cuota; otras modalidades, con tipos incrementados.',
     'ref.f4.title':'IGIC vs IVA','ref.f4.desc':'Tipo general del 7% frente al 21% peninsular. Gestión especializada de todas sus particularidades.',
     'pr.label':'Cómo trabajamos','pr.title':'Un proceso claro<br><strong>y sin sorpresas</strong>',
     'pr.s1.title':'Consulta Inicial','pr.s1.desc':'Primera reunión gratuita para analizar tu situación fiscal. Sin compromisos. En tu idioma.',
@@ -858,12 +871,12 @@ const T = {
     'pr.s3.title':'Estrategia','pr.s3.desc':'Plan fiscal personalizado que maximice las ventajas del REF canario en tu caso concreto.',
     'pr.s4.title':'Acompañamiento','pr.s4.desc':'Gestión continua y asesoramiento permanente durante todo el año fiscal.',
     'ct.label':'Contacto','ct.title':'Hablemos de<br><strong>tu fiscalidad</strong>','ct.sub':'Primera consulta gratuita y sin compromiso.',
-    'ct.email':'Email','ct.phone':'Teléfono','ct.addr':'Dirección',
+    'ct.email':'Email','ct.phone':'Teléfono','ct.addr':'Dirección','ct.form':'Escríbanos por el formulario →','ct.hours':'Horario: lunes a viernes, de 9:00 a 18:00 (hora de Canarias)',
     'ct.f.name':'Nombre','ct.f.name_ph':'Tu nombre','ct.f.company':'Empresa','ct.f.company_ph':'Nombre de empresa','ct.f.email':'Email','ct.f.phone':'Teléfono','ct.f.service':'Servicio','ct.f.service_ph':'Selecciona un servicio','ct.f.msg':'Mensaje','ct.f.msg_ph':'Cuéntanos brevemente tu situación...','ct.f.submit':'Enviar Consulta →',
     'footer.copy':'© 2026 Fiscalidad Canaria · Todos los derechos reservados','footer.privacy':'Privacidad','footer.legal':'Aviso Legal','footer.cookies':'Cookies',
     'nav.team':'Equipo',
     'team.label':'El equipo','team.title':'Profesionales con <strong>experiencia real</strong>','team.sub':'Más de tres décadas asesorando a empresas y particulares en el Régimen Fiscal de Canarias.',
-    'team.m1.name':'Raúl Labao','team.m1.role':'Director · Abogado & Economista','team.m1.bio':'Especialista en el Régimen Económico y Fiscal de Canarias. Más de 20 años optimizando la fiscalidad de empresas locales e internacionales.',
+    'team.m1.name':'Raúl Labao','team.m1.role':'Director · Abogado & Economista','team.m1.bio':'Especialista en el Régimen Económico y Fiscal de Canarias. Más de 30 años optimizando la fiscalidad de empresas locales e internacionales.',
     'team.m2.name':'Ramón Lasso','team.m2.role':'Economista / Auditor','team.m2.bio':'',
     'team.m3.name':'Laura Morales','team.m3.role':'Economista / Concursal','team.m3.bio':'',
     'team.m4.name':'Ithaisa González','team.m4.role':'Economista / Fiscalidad','team.m4.bio':'',
@@ -872,11 +885,12 @@ const T = {
   },
   en: {
     'nav.forwho':'Who it\'s for','nav.services':'Services','nav.ref':'Canary Tax Regime','nav.contact':'Contact','nav.cta':'Free Consultation','nav.blog':'Blog',
+    'zec.window':'ZEC window: registration must be expressly authorised before 31/12/2026',
     'hero.badge':'Exclusive Tax Regime · Canary Islands · EU',
     'hero.l1':'Smart taxation','hero.l2':'for global','hero.l3':'entrepreneurs',
     'hero.sub':'The Canary Islands offer one of Europe\'s most advantageous tax regimes. We help you set up, reduce taxes and grow — wherever you\'re from.',
     'hero.cta1':'Get started →','hero.cta2':'Is this for me?',
-    'trust.1':'Service in Spanish, English, German, Italian & French','trust.2':'Free first consultation','trust.3':'+20 years of experience',
+    'trust.1':'Service in Spanish, English, German, Italian & French','trust.2':'Free first consultation','trust.3':'30+ years of experience',
     'scroll':'Discover',
     'stat.1':'Years of experience','stat.2':'Satisfied clients','stat.3':'Million euros optimised','stat.4':'Satisfaction rate',
     'fw.label':'Who it\'s for','fw.title':'Built for those who <strong>think big</strong>',
@@ -894,7 +908,7 @@ const T = {
     'ref.tag':'Exclusive Speciality','ref.title':'The Canary Islands <strong>Tax Regime</strong>, our advantage','ref.body':'The Canary Islands enjoy a unique tax regime in Europe. Properly understanding and applying these benefits can mean significant tax savings for your business.',
     'ref.f1.title':'Canary Islands Special Zone (ZEC)','ref.f1.desc':'4% corporation tax rate. One of the most advantageous regimes in the EU.',
     'ref.f2.title':'Investment Reserve (RIC)','ref.f2.desc':'Reduction of up to 90% on undistributed profits destined for investment in the Canary Islands.',
-    'ref.f3.title':'Investment Deduction (DIC)','ref.f3.desc':'Additional deductions of up to 25% on investments in new assets.',
+    'ref.f3.title':'Investment Deduction (DIC)','ref.f3.desc':'General rate of 25% on investments in new fixed assets, subject to limits on tax payable; other categories carry increased rates.',
     'ref.f4.title':'IGIC vs VAT','ref.f4.desc':'General rate of 7% vs 21% on mainland Spain. Specialised management of all its particularities.',
     'pr.label':'How we work','pr.title':'A clear process<br><strong>with no surprises</strong>',
     'pr.s1.title':'Initial Consultation','pr.s1.desc':'Free first meeting to analyse your current tax situation. No commitment. In your language.',
@@ -902,12 +916,12 @@ const T = {
     'pr.s3.title':'Strategy','pr.s3.desc':'Personalised tax plan that maximises the benefits of the Canary Islands REF for your specific case.',
     'pr.s4.title':'Ongoing Support','pr.s4.desc':'Continuous management and permanent advice throughout the entire tax year.',
     'ct.label':'Contact','ct.title':'Let\'s talk about<br><strong>your taxation</strong>','ct.sub':'Free, no-commitment first consultation.',
-    'ct.email':'Email','ct.phone':'Phone','ct.addr':'Address',
+    'ct.email':'Email','ct.phone':'Phone','ct.addr':'Address','ct.form':'Write to us using the form →','ct.hours':'Office hours: Monday to Friday, 9:00–18:00 (Canary Islands time)',
     'ct.f.name':'Name','ct.f.name_ph':'Your name','ct.f.company':'Company','ct.f.company_ph':'Company name','ct.f.email':'Email','ct.f.phone':'Phone','ct.f.service':'Service','ct.f.service_ph':'Select a service','ct.f.msg':'Message','ct.f.msg_ph':'Briefly describe your situation...','ct.f.submit':'Send enquiry →',
     'footer.copy':'© 2026 Fiscalidad Canaria · All rights reserved','footer.privacy':'Privacy','footer.legal':'Legal Notice','footer.cookies':'Cookies',
     'nav.team':'Team',
     'team.label':'The team','team.title':'Professionals with <strong>real experience</strong>','team.sub':'Over three decades advising companies and individuals on the Canary Islands Tax Regime.',
-    'team.m1.name':'Raúl Labao','team.m1.role':'Director & Tax Advisor','team.m1.bio':'Specialist in the Canary Islands Economic and Tax Regime. Over 20 years optimising taxation for local and international businesses.',
+    'team.m1.name':'Raúl Labao','team.m1.role':'Director & Tax Advisor','team.m1.bio':'Specialist in the Canary Islands Economic and Tax Regime. Over 30 years optimising taxation for local and international businesses.',
     'team.m2.name':'Ramón Lasso','team.m2.role':'Economist / Auditor','team.m2.bio':'',
     'team.m3.name':'Laura Morales','team.m3.role':'Economist / Insolvency','team.m3.bio':'',
     'team.m4.name':'Ithaisa González','team.m4.role':'Economist / Tax','team.m4.bio':'',
@@ -916,11 +930,12 @@ const T = {
   },
   de: {
     'nav.forwho':'Für wen','nav.services':'Leistungen','nav.ref':'Kanarisches Steuerrecht','nav.contact':'Kontakt','nav.cta':'Kostenloses Gespräch','nav.blog':'Blog',
+    'zec.window':'ZEC-Fenster: Die Eintragung muss vor dem 31.12.2026 ausdrücklich genehmigt sein',
     'hero.badge':'Exklusives Steuersystem · Kanarische Inseln · EU',
     'hero.l1':'Intelligente Steuerplanung','hero.l2':'für globale','hero.l3':'Unternehmer',
     'hero.sub':'Die Kanarischen Inseln bieten eines der attraktivsten Steuersysteme Europas. Wir helfen Ihnen, sich anzusiedeln, Steuern zu optimieren und zu wachsen — egal woher Sie kommen.',
     'hero.cta1':'Jetzt starten →','hero.cta2':'Ist das für mich?',
-    'trust.1':'Beratung auf Spanisch, Englisch, Deutsch, Italienisch & Französisch','trust.2':'Erstes Gespräch kostenlos','trust.3':'+20 Jahre Erfahrung',
+    'trust.1':'Beratung auf Spanisch, Englisch, Deutsch, Italienisch & Französisch','trust.2':'Erstes Gespräch kostenlos','trust.3':'Über 30 Jahre Erfahrung',
     'scroll':'Entdecken',
     'stat.1':'Jahre Erfahrung','stat.2':'Zufriedene Kunden','stat.3':'Millionen Euro optimiert','stat.4':'Zufriedenheitsrate',
     'fw.label':'Für wen','fw.title':'Konzipiert für Menschen, die <strong>groß denken</strong>',
@@ -938,7 +953,7 @@ const T = {
     'ref.tag':'Exklusive Spezialisierung','ref.title':'Das kanarische <strong>Steuerregime</strong>, unser Vorteil','ref.body':'Die Kanarischen Inseln genießen ein einzigartiges Steuerregime in Europa. Die korrekte Nutzung dieser Vorteile kann eine erhebliche Steuerersparnis für Ihr Unternehmen bedeuten.',
     'ref.f1.title':'Sonderwirtschaftszone (ZEC)','ref.f1.desc':'4% Körperschaftsteuersatz. Eines der vorteilhaftesten Regime in der EU.',
     'ref.f2.title':'Investitionsrücklage (RIC)','ref.f2.desc':'Reduzierung um bis zu 90% der nicht ausgeschütteten Gewinne für Investitionen auf den Kanarischen Inseln.',
-    'ref.f3.title':'Investitionsabzug (DIC)','ref.f3.desc':'Zusätzliche Abzüge von bis zu 25% auf Investitionen in neue Vermögenswerte.',
+    'ref.f3.title':'Investitionsabzug (DIC)','ref.f3.desc':'Allgemeiner Satz von 25% auf Investitionen in neues Anlagevermögen, begrenzt auf einen Teil der Steuerschuld; andere Kategorien mit erhöhten Sätzen.',
     'ref.f4.title':'IGIC vs MwSt','ref.f4.desc':'Allgemeiner Satz von 7% gegenüber 21% auf dem spanischen Festland. Spezialisierte Verwaltung aller Besonderheiten.',
     'pr.label':'Wie wir arbeiten','pr.title':'Ein klarer Prozess<br><strong>ohne Überraschungen</strong>',
     'pr.s1.title':'Erstgespräch','pr.s1.desc':'Kostenloses erstes Treffen zur Analyse Ihrer aktuellen Steuersituation. Unverbindlich. In Ihrer Sprache.',
@@ -946,12 +961,12 @@ const T = {
     'pr.s3.title':'Strategie','pr.s3.desc':'Individueller Steuerplan, der die Vorteile des kanarischen REF für Ihren konkreten Fall maximiert.',
     'pr.s4.title':'Begleitung','pr.s4.desc':'Laufende Verwaltung und dauerhafte Beratung während des gesamten Steuerjahres.',
     'ct.label':'Kontakt','ct.title':'Sprechen wir über<br><strong>Ihre Steuern</strong>','ct.sub':'Kostenloses erstes Gespräch, unverbindlich.',
-    'ct.email':'E-Mail','ct.phone':'Telefon','ct.addr':'Adresse',
+    'ct.email':'E-Mail','ct.phone':'Telefon','ct.addr':'Adresse','ct.form':'Schreiben Sie uns über das Formular →','ct.hours':'Bürozeiten: Montag bis Freitag, 9:00–18:00 Uhr (kanarische Zeit)',
     'ct.f.name':'Name','ct.f.name_ph':'Ihr Name','ct.f.company':'Unternehmen','ct.f.company_ph':'Unternehmensname','ct.f.email':'E-Mail','ct.f.phone':'Telefon','ct.f.service':'Leistung','ct.f.service_ph':'Leistung auswählen','ct.f.msg':'Nachricht','ct.f.msg_ph':'Beschreiben Sie kurz Ihre Situation...','ct.f.submit':'Anfrage senden →',
     'footer.copy':'© 2026 Fiscalidad Canaria · Alle Rechte vorbehalten','footer.privacy':'Datenschutz','footer.legal':'Impressum','footer.cookies':'Cookies',
     'nav.team':'Team',
     'team.label':'Das Team','team.title':'Fachleute mit <strong>echter Erfahrung</strong>','team.sub':'Über drei Jahrzehnte Beratung von Unternehmen und Privatpersonen im kanarischen Steuerregime.',
-    'team.m1.name':'Raúl Labao','team.m1.role':'Direktor & Steuerberater','team.m1.bio':'Spezialist für das kanarische Wirtschafts- und Steuerregime. Über 20 Jahre Optimierung der Steuerbelastung lokaler und internationaler Unternehmen.',
+    'team.m1.name':'Raúl Labao','team.m1.role':'Direktor & Steuerberater','team.m1.bio':'Spezialist für das kanarische Wirtschafts- und Steuerregime. Über 30 Jahre Optimierung der Steuerbelastung lokaler und internationaler Unternehmen.',
     'team.m2.name':'Ramón Lasso','team.m2.role':'Ökonom / Wirtschaftsprüfer','team.m2.bio':'',
     'team.m3.name':'Laura Morales','team.m3.role':'Ökonomin / Insolvenzrecht','team.m3.bio':'',
     'team.m4.name':'Ithaisa González','team.m4.role':'Ökonomin / Steuern','team.m4.bio':'',
@@ -960,11 +975,12 @@ const T = {
   },
   it: {
     'nav.forwho':'Per chi','nav.services':'Servizi','nav.ref':'Regime Fiscale Canario','nav.contact':'Contatti','nav.cta':'Consulenza Gratuita','nav.blog':'Blog',
+    'zec.window':'Finestra ZEC: l\'iscrizione deve essere autorizzata espressamente entro il 31/12/2026',
     'hero.badge':'Sistema Fiscale Esclusivo · Isole Canarie · UE',
     'hero.l1':'Fiscalità intelligente','hero.l2':'per imprenditori','hero.l3':'globali',
     'hero.sub':'Le Isole Canarie offrono uno dei regimi fiscali più vantaggiosi d\'Europa. Vi aiutiamo a stabilirvi, ottimizzare le imposte e crescere — ovunque voi siate.',
     'hero.cta1':'Inizia qui →','hero.cta2':'È adatto a me?',
-    'trust.1':'Consulenza in Spagnolo, Inglese, Tedesco, Italiano & Francese','trust.2':'Prima consulenza gratuita','trust.3':'+20 anni di esperienza',
+    'trust.1':'Consulenza in Spagnolo, Inglese, Tedesco, Italiano & Francese','trust.2':'Prima consulenza gratuita','trust.3':'Oltre 30 anni di esperienza',
     'scroll':'Scopri',
     'stat.1':'Anni di esperienza','stat.2':'Clienti soddisfatti','stat.3':'Milioni di euro ottimizzati','stat.4':'Tasso di soddisfazione',
     'fw.label':'Per chi','fw.title':'Progettato per chi pensa <strong>in grande</strong>',
@@ -982,7 +998,7 @@ const T = {
     'ref.tag':'Specializzazione Esclusiva','ref.title':'Il Regime Fiscale <strong>Canario</strong>, il nostro vantaggio','ref.body':'Le Isole Canarie godono di un regime fiscale unico in Europa. Il corretto utilizzo di questi vantaggi può rappresentare un notevole risparmio fiscale per la vostra azienda.',
     'ref.f1.title':'Zona Speciale Canaria (ZEC)','ref.f1.desc':'Aliquota dell\'imposta sulle società al 4%. Uno dei regimi più vantaggiosi dell\'UE.',
     'ref.f2.title':'Riserva per Investimenti (RIC)','ref.f2.desc':'Riduzione fino al 90% degli utili non distribuiti destinati a investimenti nelle Isole Canarie.',
-    'ref.f3.title':'Deduzione per Investimenti (DIC)','ref.f3.desc':'Deduzioni aggiuntive fino al 25% sugli investimenti in nuovi beni strumentali.',
+    'ref.f3.title':'Deduzione per Investimenti (DIC)','ref.f3.desc':'Aliquota generale del 25% sugli investimenti in nuovi beni strumentali, con limiti sulla quota d\'imposta; altre categorie con aliquote maggiorate.',
     'ref.f4.title':'IGIC vs IVA','ref.f4.desc':'Aliquota generale del 7% rispetto al 21% della penisola. Gestione specializzata di tutte le sue particolarità.',
     'pr.label':'Come lavoriamo','pr.title':'Un processo chiaro<br><strong>senza sorprese</strong>',
     'pr.s1.title':'Consulenza Iniziale','pr.s1.desc':'Primo incontro gratuito per analizzare la vostra situazione fiscale. Senza impegno. Nella vostra lingua.',
@@ -990,12 +1006,12 @@ const T = {
     'pr.s3.title':'Strategia','pr.s3.desc':'Piano fiscale personalizzato che massimizza i benefici del REF canario per il vostro caso specifico.',
     'pr.s4.title':'Supporto Continuativo','pr.s4.desc':'Gestione continua e consulenza permanente per tutto l\'anno fiscale.',
     'ct.label':'Contatti','ct.title':'Parliamo della<br><strong>vostra fiscalità</strong>','ct.sub':'Prima consulenza gratuita e senza impegno.',
-    'ct.email':'Email','ct.phone':'Telefono','ct.addr':'Indirizzo',
+    'ct.email':'Email','ct.phone':'Telefono','ct.addr':'Indirizzo','ct.form':'Scriveteci tramite il modulo →','ct.hours':'Orario: dal lunedì al venerdì, 9:00–18:00 (ora delle Canarie)',
     'ct.f.name':'Nome','ct.f.name_ph':'Il vostro nome','ct.f.company':'Azienda','ct.f.company_ph':'Nome azienda','ct.f.email':'Email','ct.f.phone':'Telefono','ct.f.service':'Servizio','ct.f.service_ph':'Seleziona un servizio','ct.f.msg':'Messaggio','ct.f.msg_ph':'Descriveteci brevemente la vostra situazione...','ct.f.submit':'Invia richiesta →',
     'footer.copy':'© 2026 Fiscalidad Canaria · Tutti i diritti riservati','footer.privacy':'Privacy','footer.legal':'Note Legali','footer.cookies':'Cookie',
     'nav.team':'Team',
     'team.label':'Il team','team.title':'Professionisti con <strong>vera esperienza</strong>','team.sub':'Oltre tre decenni di consulenza a imprese e privati nel Regime Fiscale delle Canarie.',
-    'team.m1.name':'Raúl Labao','team.m1.role':'Direttore · Avvocato & Economista','team.m1.bio':'Specialista nel Regime Economico e Fiscale delle Canarie. Oltre 20 anni di ottimizzazione fiscale per imprese locali e internazionali.',
+    'team.m1.name':'Raúl Labao','team.m1.role':'Direttore · Avvocato & Economista','team.m1.bio':'Specialista nel Regime Economico e Fiscale delle Canarie. Oltre 30 anni di ottimizzazione fiscale per imprese locali e internazionali.',
     'team.m2.name':'Ramón Lasso','team.m2.role':'Economista / Revisore','team.m2.bio':'',
     'team.m3.name':'Laura Morales','team.m3.role':'Economista / Concorsuale','team.m3.bio':'',
     'team.m4.name':'Ithaisa González','team.m4.role':'Economista / Fiscalità','team.m4.bio':'',
@@ -1004,11 +1020,12 @@ const T = {
   },
   fr: {
     'nav.forwho':'Pour qui','nav.services':'Services','nav.ref':'Régime Fiscal Canarien','nav.contact':'Contact','nav.cta':'Consultation Gratuite','nav.blog':'Blog',
+    'zec.window':'Fenêtre ZEC : l\'inscription doit être expressément autorisée avant le 31/12/2026',
     'hero.badge':'Système Fiscal Exclusif · Îles Canaries · UE',
     'hero.l1':'Fiscalité intelligente','hero.l2':'pour entrepreneurs','hero.l3':'globaux',
     'hero.sub':'Les Îles Canaries offrent l\'un des régimes fiscaux les plus avantageux d\'Europe. Nous vous aidons à vous installer, optimiser vos impôts et croître — où que vous soyez.',
     'hero.cta1':'Commencer ici →','hero.cta2':'Est-ce pour moi ?',
-    'trust.1':'Conseil en espagnol, anglais, allemand, italien & français','trust.2':'Première consultation gratuite','trust.3':'+20 ans d\'expérience',
+    'trust.1':'Conseil en espagnol, anglais, allemand, italien & français','trust.2':'Première consultation gratuite','trust.3':'Plus de 30 ans d\'expérience',
     'scroll':'Découvrir',
     'stat.1':'Années d\'expérience','stat.2':'Clients satisfaits','stat.3':'Millions d\'euros optimisés','stat.4':'Taux de satisfaction',
     'fw.label':'Pour qui','fw.title':'Conçu pour ceux qui pensent <strong>grand</strong>',
@@ -1026,7 +1043,7 @@ const T = {
     'ref.tag':'Spécialisation Exclusive','ref.title':'Le Régime Fiscal <strong>Canarien</strong>, notre avantage','ref.body':'Les Îles Canaries bénéficient d\'un régime fiscal unique en Europe. L\'utilisation correcte de ces avantages peut représenter d\'importantes économies fiscales pour votre entreprise.',
     'ref.f1.title':'Zone Spéciale Canarienne (ZEC)','ref.f1.desc':'Taux d\'imposition sur les sociétés de 4%. L\'un des régimes les plus avantageux de l\'UE.',
     'ref.f2.title':'Réserve pour Investissements (RIC)','ref.f2.desc':'Réduction jusqu\'à 90% des bénéfices non distribués destinés à des investissements aux Îles Canaries.',
-    'ref.f3.title':'Déduction pour Investissements (DIC)','ref.f3.desc':'Déductions supplémentaires jusqu\'à 25% sur les investissements en nouveaux actifs.',
+    'ref.f3.title':'Déduction pour Investissements (DIC)','ref.f3.desc':'Taux général de 25% sur les investissements en actifs fixes neufs, dans la limite d\'une fraction de l\'impôt dû ; d\'autres catégories bénéficient de taux majorés.',
     'ref.f4.title':'IGIC vs TVA','ref.f4.desc':'Taux général de 7% contre 21% en Espagne continentale. Gestion spécialisée de toutes ses particularités.',
     'pr.label':'Comment nous travaillons','pr.title':'Un processus clair<br><strong>sans surprises</strong>',
     'pr.s1.title':'Consultation Initiale','pr.s1.desc':'Première réunion gratuite pour analyser votre situation fiscale. Sans engagement. Dans votre langue.',
@@ -1034,12 +1051,12 @@ const T = {
     'pr.s3.title':'Stratégie','pr.s3.desc':'Plan fiscal personnalisé maximisant les avantages du REF canarien pour votre cas spécifique.',
     'pr.s4.title':'Accompagnement','pr.s4.desc':'Gestion continue et conseil permanent tout au long de l\'année fiscale.',
     'ct.label':'Contact','ct.title':'Parlons de<br><strong>votre fiscalité</strong>','ct.sub':'Première consultation gratuite et sans engagement.',
-    'ct.email':'E-mail','ct.phone':'Téléphone','ct.addr':'Adresse',
+    'ct.email':'E-mail','ct.phone':'Téléphone','ct.addr':'Adresse','ct.form':'Écrivez-nous via le formulaire →','ct.hours':'Horaires : du lundi au vendredi, 9h00–18h00 (heure des Canaries)',
     'ct.f.name':'Nom','ct.f.name_ph':'Votre nom','ct.f.company':'Entreprise','ct.f.company_ph':'Nom de l\'entreprise','ct.f.email':'E-mail','ct.f.phone':'Téléphone','ct.f.service':'Service','ct.f.service_ph':'Sélectionnez un service','ct.f.msg':'Message','ct.f.msg_ph':'Décrivez brièvement votre situation...','ct.f.submit':'Envoyer la demande →',
     'footer.copy':'© 2026 Fiscalidad Canaria · Tous droits réservés','footer.privacy':'Confidentialité','footer.legal':'Mentions Légales','footer.cookies':'Cookies',
     'nav.team':'Équipe',
     'team.label':'L\'équipe','team.title':'Professionnels avec une <strong>vraie expérience</strong>','team.sub':'Plus de trois décennies de conseil aux entreprises et particuliers sur le Régime Fiscal des Canaries.',
-    'team.m1.name':'Raúl Labao','team.m1.role':'Directeur · Avocat & Économiste','team.m1.bio':'Spécialiste du Régime Économique et Fiscal des Canaries. Plus de 20 ans d\'optimisation fiscale pour des entreprises locales et internationales.',
+    'team.m1.name':'Raúl Labao','team.m1.role':'Directeur · Avocat & Économiste','team.m1.bio':'Spécialiste du Régime Économique et Fiscal des Canaries. Plus de 30 ans d\'optimisation fiscale pour des entreprises locales et internationales.',
     'team.m2.name':'Ramón Lasso','team.m2.role':'Économiste / Auditeur','team.m2.bio':'',
     'team.m3.name':'Laura Morales','team.m3.role':'Économiste / Procédures collectives','team.m3.bio':'',
     'team.m4.name':'Ithaisa González','team.m4.role':'Économiste / Fiscalité','team.m4.bio':'',
@@ -1074,12 +1091,16 @@ function setLang(lang){
 }
 
 /* ── PRELOADER ── */
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.getElementById('preloader').classList.add('hide');
-    startHero();
-  },1900);
-});
+(function(){
+  var seen=false;try{seen=sessionStorage.getItem('fcPre')==='1';sessionStorage.setItem('fcPre','1')}catch(e){}
+  var pre=document.getElementById('preloader');
+  if(seen){pre.style.transition='none';pre.classList.add('hide');}
+  var done=false;function go(){if(done)return;done=true;pre.classList.add('hide');startHero();}
+  window.addEventListener('DOMContentLoaded',function(){setTimeout(go,seen?0:600)});
+  setTimeout(go,seen?50:1200);
+})();
+/* Banda de ventana ZEC: se oculta automáticamente al cerrarse el plazo */
+(function(){var w=document.getElementById('zecWindow');if(w&&Date.now()>Date.UTC(2026,11,31,23,0,0))w.style.display='none';})();
 
 function startHero(){
   document.getElementById('heroBadge').classList.add('in');
@@ -1207,19 +1228,22 @@ document.addEventListener('keydown',e=>{
 /* ── COOKIE BANNER ── */
 document.addEventListener('DOMContentLoaded', function(){
   if(!localStorage.getItem('fc_cookies')){
-    document.getElementById('cookieBanner').style.display='flex';
+    document.getElementById('cookieBanner').style.display='flex';fcSyncCb();
   } else if(localStorage.getItem('fc_cookies')==='accepted'){
     loadAnalytics();
   }
 });
+/* Eleva el botón del chat mientras el banner de cookies está visible */
+function fcSyncCb(){var b=document.getElementById('cookieBanner');var h=(b&&b.style.display==='flex')?b.offsetHeight:0;document.documentElement.style.setProperty('--cb-h',h+'px');}
+window.addEventListener('resize',fcSyncCb);
 function acceptCookies(){
   localStorage.setItem('fc_cookies','accepted');
-  document.getElementById('cookieBanner').style.display='none';
+  document.getElementById('cookieBanner').style.display='none';fcSyncCb();
   loadAnalytics();
 }
 function rejectCookies(){
   localStorage.setItem('fc_cookies','rejected');
-  document.getElementById('cookieBanner').style.display='none';
+  document.getElementById('cookieBanner').style.display='none';fcSyncCb();
 }
 
 /* ── GOOGLE ANALYTICS 4 (solo se carga tras consentimiento) ── */
@@ -1318,7 +1342,7 @@ body.legal-open #fc-chat-btn,body.legal-open #fc-chat-panel{display:none}
     </ul>
 
     <h2>2. Datos que recabamos</h2>
-    <p>A través de nuestros canales de contacto (email y teléfono) podemos recabar: nombre, empresa, correo electrónico, teléfono y la información que voluntariamente nos facilite. No recabamos datos especialmente protegidos. Este sitio web no dispone de formulario de contacto, pero sí de un asistente virtual basado en inteligencia artificial, a través del cual se tratan los mensajes que usted escriba voluntariamente (véase el apartado 5 bis). Con su consentimiento previo (banner de cookies), el sitio recaba de forma automatizada datos estadísticos de navegación (páginas visitadas, duración de la sesión, dispositivo, IP anonimizada) mediante Google Analytics 4. Véase la Política de Cookies para más información.</p>
+    <p>A través de nuestros canales de contacto (email y teléfono) podemos recabar: nombre, empresa, correo electrónico, teléfono y la información que voluntariamente nos facilite. No recabamos datos especialmente protegidos. Este sitio web dispone de una página de contacto con un formulario que no envía ni almacena datos en nuestros servidores: al pulsar «Enviar» se abre su propio programa de correo con el mensaje redactado, de modo que el tratamiento se produce únicamente si usted decide enviar el correo. El sitio dispone, además, de un asistente virtual basado en inteligencia artificial, a través del cual se tratan los mensajes que usted escriba voluntariamente (véase el apartado 5 bis). Con su consentimiento previo (banner de cookies), el sitio recaba de forma automatizada datos estadísticos de navegación (páginas visitadas, duración de la sesión, dispositivo, IP anonimizada) mediante Google Analytics 4. Véase la Política de Cookies para más información.</p>
 
     <h2>3. Finalidad y base jurídica</h2>
     <ul>
@@ -1408,7 +1432,7 @@ body.legal-open #fc-chat-btn,body.legal-open #fc-chat-panel{display:none}
 
   var style = document.createElement('style');
   style.textContent =
-    '#fc-chat-btn{position:fixed;bottom:24px;right:24px;height:56px;padding:0 20px 0 14px;border-radius:28px;background:linear-gradient(145deg,#e3c979,#b8933a);border:none;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(201,168,76,.3),0 0 0 5px rgba(201,168,76,.12);z-index:9999;display:flex;align-items:center;gap:9px;transition:transform .2s ease,box-shadow .2s ease;animation:fcGlow 3s ease-in-out infinite}' +
+    '#fc-chat-btn{position:fixed;bottom:calc(24px + var(--cb-h,0px));right:24px;height:56px;padding:0 20px 0 14px;border-radius:28px;background:linear-gradient(145deg,#e3c979,#b8933a);border:none;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(201,168,76,.3),0 0 0 5px rgba(201,168,76,.12);z-index:9999;display:flex;align-items:center;gap:9px;transition:transform .2s ease,box-shadow .2s ease;animation:fcGlow 3s ease-in-out infinite}' +
     '@keyframes fcGlow{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(201,168,76,.3),0 0 0 5px rgba(201,168,76,.12)}50%{box-shadow:0 6px 26px rgba(0,0,0,.5),0 0 0 1px rgba(201,168,76,.45),0 0 0 9px rgba(201,168,76,.03)}}' +
     '#fc-chat-btn:hover{transform:scale(1.05);box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 0 1px rgba(201,168,76,.5),0 0 0 6px rgba(201,168,76,.16)}' +
     '#fc-chat-btn:active{transform:scale(.97)}' +
@@ -1419,6 +1443,7 @@ body.legal-open #fc-chat-btn,body.legal-open #fc-chat-panel{display:none}
     '#fc-chat-btn .fc-online::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2ecc71;animation:fcPulse 2s ease-out infinite}' +
     '@keyframes fcBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}' +
     '@keyframes fcPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}' +
+    '@media (max-width:768px){#fc-chat-btn{padding:0 8px;height:52px;bottom:calc(16px + var(--cb-h,0px));right:16px}#fc-chat-btn-label{display:none}}' +
     '@media (prefers-reduced-motion:reduce){#fc-chat-btn .fc-av-wrap,#fc-chat-btn .fc-online::after{animation:none}}' +
     '#fc-chat-btn-label{color:#04060d;font-family:"Inter",sans-serif;font-weight:700;font-size:13.5px;white-space:nowrap;line-height:1.2;text-align:left}' +
     '#fc-chat-btn-label small{display:block;font-weight:600;font-size:9px;letter-spacing:.08em;opacity:.72}' +
