@@ -22,21 +22,29 @@ with open('/tmp/translations.json', 'r', encoding='utf-8') as f:
 
 META = {
     'en': {
+        'seo_title': 'Canary Islands Tax & Legal Advisory | Fiscalidad Canaria',
+        'seo_desc': 'Specialists in the Canary Islands tax regime: ZEC (4% tax), RIC, IGIC. Free first consultation in Las Palmas de Gran Canaria.',
         'title': 'Canary Islands Tax Advisory | Fiscal & Legal Services in Las Palmas',
         'desc':  'Expert tax and legal advisory specialised in the Canary Islands Economic Tax Regime. ZEC, RIC, IGIC, Corporation Tax. Free first consultation. Las Palmas de Gran Canaria.',
         'og_locale': 'en_GB',
     },
     'de': {
+        'seo_title': 'Steuerberatung Kanarische Inseln | Fiscalidad Canaria',
+        'seo_desc': 'Experten für das kanarische Steuerregime: ZEC (4% Steuer), RIC, IGIC. Kostenloses Erstgespräch in Las Palmas de Gran Canaria.',
         'title': 'Steuerberatung Kanarische Inseln | Kanzlei Las Palmas de Gran Canaria',
         'desc':  'Steuerliche und rechtliche Beratung spezialisiert auf das kanarische Wirtschafts- und Steuerregime. ZEC, RIC, IGIC, Körperschaftsteuer. Erstes Gespräch kostenlos.',
         'og_locale': 'de_DE',
     },
     'it': {
+        'seo_title': 'Consulenza Fiscale Isole Canarie | Fiscalidad Canaria',
+        'seo_desc': 'Specialisti nel regime fiscale delle Canarie: ZEC (4% imposte), RIC, IGIC. Prima consulenza gratuita a Las Palmas de Gran Canaria.',
         'title': 'Consulenza Fiscale Isole Canarie | Studio Legale e Fiscale Las Palmas',
         'desc':  'Consulenza fiscale e legale specializzata nel Regime Economico e Fiscale delle Canarie. ZEC, RIC, IGIC, Imposta sulle Società. Prima consulenza gratuita.',
         'og_locale': 'it_IT',
     },
     'fr': {
+        'seo_title': 'Conseil Fiscal Îles Canaries | Fiscalidad Canaria',
+        'seo_desc': 'Spécialistes du régime fiscal des Canaries : ZEC (4% IS), RIC, IGIC. Première consultation gratuite à Las Palmas de Gran Canaria.',
         'title': 'Conseil Fiscal Îles Canaries | Cabinet Fiscal et Juridique Las Palmas',
         'desc':  'Conseil fiscal et juridique spécialisé dans le Régime Économique et Fiscal des Canaries. ZEC, RIC, IGIC, Impôt sur les Sociétés. Première consultation gratuite.',
         'og_locale': 'fr_FR',
@@ -51,12 +59,12 @@ for lang, meta in META.items():
     soup.html['lang'] = lang
 
     # Update title
-    soup.find('title').string = meta['title']
+    soup.find('title').string = meta.get('seo_title', meta['title'])
 
     # Update meta description
     desc_tag = soup.find('meta', attrs={'name': 'description'})
     if desc_tag:
-        desc_tag['content'] = meta['desc']
+        desc_tag['content'] = meta.get('seo_desc', meta['desc'])
 
     # Update canonical
     canonical = soup.find('link', attrs={'rel': 'canonical'})
@@ -110,6 +118,15 @@ for lang, meta in META.items():
     # Update Blog link to point to language-specific blog
     for a in soup.find_all('a', href='/blog/'):
         a['href'] = f'/{lang}/blog/'
+
+    # ZEC window band links to the article in the page language
+    zec_paths = {'en': '/en/blog/zec-canary-islands-special-zone/',
+                 'de': '/de/blog/zec-sonderwirtschaftszone-kanarische-inseln/',
+                 'it': '/it/blog/zec-zona-speciale-canaria/',
+                 'fr': '/fr/blog/zec-zone-speciale-canarienne/'}
+    zw = soup.find('a', id='zecWindow')
+    if zw is not None and lang in zec_paths:
+        zw['href'] = zec_paths[lang]
 
     # Set currentLang in JS
     html_str = str(soup)

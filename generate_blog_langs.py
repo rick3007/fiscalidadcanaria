@@ -22,6 +22,8 @@ LANGS = {
         'articles': [
             {
                 'slug': 'zec-canary-islands-special-zone',
+                'notice': '<strong>ZEC window open until 31 December 2026.</strong> Under current legislation, a new entity only accesses the ZEC regime if its registration in the Official Register of ZEC Entities is <strong>expressly authorised</strong> before that date (art. 29.2 of Law 19/1994, linked to Regulation (EU) 651/2014). Filing the application is not enough: the ZEC Consortium has two months to decide and silence means rejection (art. 41). If you are considering a ZEC entity, now is the time to start. <em>Updated 10 December 2026.</em>',
+                'modified': '2026-12-10',
                 'tag': 'Canary Islands Tax Regime',
                 'title': 'ZEC Canary Islands Special Zone: what it is and how it works in 2026',
                 'desc': 'Complete guide to the Canary Islands Special Zone (ZEC): requirements, 4% corporation tax rate and how to register. Updated 2026.',
@@ -126,6 +128,8 @@ LANGS = {
         'articles': [
             {
                 'slug': 'zec-sonderwirtschaftszone-kanarische-inseln',
+                'notice': '<strong>ZEC-Fenster offen bis 31. Dezember 2026.</strong> Nach geltendem Recht erhält eine neue Gesellschaft das ZEC-Regime nur, wenn ihre Eintragung in das Amtliche Register der ZEC-Gesellschaften vor diesem Datum <strong>ausdrücklich genehmigt</strong> wurde (Art. 29.2 Gesetz 19/1994 i. V. m. Verordnung (EU) 651/2014). Die Antragstellung allein genügt nicht: Das ZEC-Konsortium hat zwei Monate Zeit für die Entscheidung, Schweigen gilt als Ablehnung (Art. 41). Wenn Sie eine ZEC-Gesellschaft erwägen, sollten Sie jetzt beginnen. <em>Aktualisiert am 10. Dezember 2026.</em>',
+                'modified': '2026-12-10',
                 'tag': 'Kanarisches Steuerregime',
                 'title': 'ZEC Sonderwirtschaftszone Kanarische Inseln: Was sie ist und wie sie 2026 funktioniert',
                 'desc': 'Vollständiger Leitfaden zur Sonderwirtschaftszone der Kanarischen Inseln (ZEC): Anforderungen, 4% Körperschaftsteuersatz und Registrierungsverfahren. Aktualisiert 2026.',
@@ -230,6 +234,8 @@ LANGS = {
         'articles': [
             {
                 'slug': 'zec-zona-speciale-canaria',
+                'notice': '<strong>Finestra ZEC aperta fino al 31 dicembre 2026.</strong> Secondo la normativa vigente, una nuova entità accede al regime ZEC solo se la sua iscrizione nel Registro Ufficiale delle Entità ZEC è stata <strong>autorizzata espressamente</strong> entro tale data (art. 29.2 Legge 19/1994, in relazione al Regolamento (UE) 651/2014). Presentare la domanda non basta: il Consorzio ZEC ha due mesi per decidere e il silenzio equivale a rigetto (art. 41). Se sta valutando un’entità ZEC, il momento di avviare la pratica è adesso. <em>Aggiornato il 10 dicembre 2026.</em>',
+                'modified': '2026-12-10',
                 'tag': 'Regime Fiscale Canario',
                 'title': 'ZEC Zona Speciale Canaria: cos\'è e come funziona nel 2026',
                 'desc': 'Guida completa sulla Zona Speciale Canaria (ZEC): requisiti, aliquota del 4% sull\'imposta sulle società e come registrarsi. Aggiornata 2026.',
@@ -334,6 +340,8 @@ LANGS = {
         'articles': [
             {
                 'slug': 'zec-zone-speciale-canarienne',
+                'notice': '<strong>Fenêtre ZEC ouverte jusqu’au 31 décembre 2026.</strong> En l’état de la réglementation, une nouvelle entité n’accède au régime ZEC que si son inscription au Registre officiel des entités ZEC a été <strong>expressément autorisée</strong> avant cette date (art. 29.2 de la loi 19/1994, en lien avec le règlement (UE) 651/2014). Déposer la demande ne suffit pas : le Consortium ZEC dispose de deux mois pour statuer et le silence vaut rejet (art. 41). Si vous envisagez une entité ZEC, c’est maintenant qu’il faut lancer la procédure. <em>Mis à jour le 10 décembre 2026.</em>',
+                'modified': '2026-12-10',
                 'tag': 'Régime Fiscal Canarien',
                 'title': 'ZEC Zone Spéciale Canarienne : qu\'est-ce que c\'est et comment ça fonctionne en 2026',
                 'desc': 'Guide complet sur la Zone Spéciale Canarienne (ZEC) : conditions, taux de 4% d\'impôt sur les sociétés et procédure d\'inscription. Mis à jour 2026.',
@@ -557,7 +565,7 @@ def make_blog_index(lang, data):
 <nav>
   <a href="https://fiscalidadcanaria.com/{lang}/" class="nav-logo">Fiscalidad<span>Canaria</span></a>
   <a href="https://fiscalidadcanaria.com/{lang}/" class="nav-back">{data['nav_back']}</a>
-  <a href="https://fiscalidadcanaria.com/#contacto" class="nav-cta">{data['nav_cta']}</a>
+  <a href="/contacto/" class="nav-cta">{data['nav_cta']}</a>
 </nav>
 <div class="blog-wrap">
   <div class="blog-header">
@@ -575,6 +583,7 @@ def make_blog_index(lang, data):
 
 
 def make_article(lang, data, article):
+    notice_html = (f'<div class="highlight" role="note" style="background:rgba(201,168,76,.11)"><p>{article["notice"]}</p></div>\n    ' if article.get('notice') else '')
     sections_html = ''
     for title, content in article['sections']:
         # Check if content already has h3 tags
@@ -607,7 +616,7 @@ def make_article(lang, data, article):
 <meta property="og:description" content="{article['desc']}">
 <meta property="og:site_name" content="Fiscalidad Canaria">
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Article","headline":"{article['title']}","author":{{"@type":"Person","name":"Raúl Labao"}},"publisher":{{"@type":"Organization","name":"Fiscalidad Canaria","url":"https://fiscalidadcanaria.com"}},"datePublished":"2026-07-16","dateModified":"2026-07-16","url":"https://fiscalidadcanaria.com/{lang}/blog/{article['slug']}/","inLanguage":"{lang}"}}</script>
+{{"@context":"https://schema.org","@type":"Article","headline":"{article['title']}","author":{{"@type":"Person","name":"Raúl Labao"}},"publisher":{{"@type":"Organization","name":"Fiscalidad Canaria","url":"https://fiscalidadcanaria.com"}},"datePublished":"2026-07-16","dateModified":"{article.get('modified', '2026-07-16')}","url":"https://fiscalidadcanaria.com/{lang}/blog/{article['slug']}/","inLanguage":"{lang}"}}</script>
 {FONTS}
 <style>{CSS}</style>
 </head>
@@ -615,7 +624,7 @@ def make_article(lang, data, article):
 <nav>
   <a href="https://fiscalidadcanaria.com/{lang}/" class="nav-logo">Fiscalidad<span>Canaria</span></a>
   <a href="/{lang}/blog/" class="nav-back">← Blog</a>
-  <a href="https://fiscalidadcanaria.com/#contacto" class="nav-cta">{data['nav_cta']}</a>
+  <a href="/contacto/" class="nav-cta">{data['nav_cta']}</a>
 </nav>
 <div class="wrap">
   <div class="breadcrumb"><a href="https://fiscalidadcanaria.com/{lang}/">{data['nav_back'].replace('← ','')}</a> · <a href="/{lang}/blog/">Blog</a> · {article['breadcrumb_label']}</div>
@@ -623,13 +632,13 @@ def make_article(lang, data, article):
   <h1 class="article-h1">{article['title']}</h1>
   <div class="article-meta">{data['by']} <strong style="color:var(--text)">Raúl Labao</strong> · Fiscalidad Canaria · {data['date']} · {article['read_time']} {data['min_read']}</div>
   <div class="body">
-    <p>{article['intro']}</p>
+    {notice_html}<p>{article['intro']}</p>
     <div class="highlight"><p>{article['highlight']}</p></div>
     {sections_html}
     <div class="cta-box">
       <h3>{data['free_cta_title']}</h3>
       <p>{data['free_cta_desc']}</p>
-      <a href="https://fiscalidadcanaria.com/#contacto" class="btn">{data['free_cta_btn']}</a>
+      <a href="/contacto/" class="btn">{data['free_cta_btn']}</a>
     </div>
   </div>
 </div>
