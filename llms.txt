@@ -18,6 +18,8 @@ Los contenidos del blog son información general y no constituyen asesoramiento 
 
 - [Fiscalidad en Canarias: guía completa del REF](https://fiscalidadcanaria.com/fiscalidad-canarias/): IGIC, ZEC, RIC, DIC y bonificación por producción; requisitos, límites e incompatibilidades.
 - [ZEC Zona Especial Canaria: requisitos, plazo y tipo del 4 %](https://fiscalidadcanaria.com/blog/zec-zona-especial-canaria/): requisitos de inversión y empleo, límites de base imponible, procedimiento de autorización y ventana hasta el 31/12/2026.
+- [Cómo crear una empresa ZEC en 2026](https://fiscalidadcanaria.com/blog/crear-empresa-zec/): requisitos del art. 31, pasos, autorización expresa en dos meses y plazo hasta el 31/12/2026.
+- [Abogado de Segunda Oportunidad en Las Palmas de Gran Canaria](https://fiscalidadcanaria.com/abogado-segunda-oportunidad-las-palmas/): exoneración del pasivo insatisfecho, deudas exonerables (art. 489 TRLC) y plan de pagos.
 - [RIC Reserva para Inversiones en Canarias](https://fiscalidadcanaria.com/blog/ric-reserva-inversiones-canarias/): dotación, plazos, inversiones aptas, incompatibilidad con la DIC e incumplimientos.
 - [IGIC vs IVA](https://fiscalidadcanaria.com/blog/igic-vs-iva/): diferencias entre el impuesto indirecto canario y el IVA.
 - [Ley de Segunda Oportunidad en Canarias](https://fiscalidadcanaria.com/blog/ley-segunda-oportunidad-canarias/): exoneración del pasivo insatisfecho.
@@ -34,5 +36,5 @@ Los contenidos del blog son información general y no constituyen asesoramiento 
 
 ## Other languages
 
-- [English](https://fiscalidadcanaria.com/en/) · [ZEC guide](https://fiscalidadcanaria.com/en/blog/zec-canary-islands-special-zone/) · [RIC guide](https://fiscalidadcanaria.com/en/blog/ric-canary-islands-investment-reserve/)
+- [English](https://fiscalidadcanaria.com/en/) · [ZEC company set-up and advice in English](https://fiscalidadcanaria.com/en/zec-company-setup-canary-islands/) · [ZEC guide](https://fiscalidadcanaria.com/en/blog/zec-canary-islands-special-zone/) · [RIC guide](https://fiscalidadcanaria.com/en/blog/ric-canary-islands-investment-reserve/)
 - [Deutsch](https://fiscalidadcanaria.com/de/) · [Italiano](https://fiscalidadcanaria.com/it/) · [Français](https://fiscalidadcanaria.com/fr/)
