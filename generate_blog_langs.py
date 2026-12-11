@@ -477,8 +477,8 @@ COOKIE_BANNER = '''
     <a href="https://fiscalidadcanaria.com/#modalPrivacidad" style="color:var(--gold);text-decoration:underline">Política de Privacidad</a>.
   </p>
   <div style="display:flex;gap:12px;flex-shrink:0">
-    <button onclick="rejectCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;background:transparent;color:#7a8ba8;border:1px solid rgba(255,255,255,0.1);cursor:pointer;font-family:'Inter',sans-serif;transition:all .3s">Solo necesarias</button>
-    <button onclick="acceptCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 24px;background:var(--gold);color:#04060d;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600">Aceptar</button>
+    <button onclick="rejectCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;min-width:150px;background:transparent;color:#c9a84c;border:1px solid #c9a84c;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600">Solo necesarias</button>
+    <button onclick="acceptCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;min-width:150px;background:transparent;color:#c9a84c;border:1px solid #c9a84c;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600">Aceptar</button>
   </div>
 </div>
 <script>
