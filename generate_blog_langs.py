@@ -674,4 +674,8 @@ for lang, data in LANGS.items():
 import add_hreflang
 add_hreflang.main()
 
+# Unified site header (logo Grupo Alfisco, language selector, CTA)
+import unify_nav
+unify_nav.main()
+
 print('\nDone.')
