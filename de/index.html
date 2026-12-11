@@ -375,6 +375,8 @@ nav.scrolled{padding:14px 48px;background:rgba(4,6,13,.92);backdrop-filter:blur(
 .ref-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;margin-top:7px;flex-shrink:0;box-shadow:0 0 12px rgba(201,168,76,.5)}
 .ref-ft{font-size:14px;font-weight:500;margin-bottom:4px}
 .ref-fd{font-size:13px;color:var(--muted);line-height:1.75;font-weight:300}
+.ref-guide{display:inline-block;margin-top:28px;color:var(--gold);font-size:13px;letter-spacing:.5px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,.4);padding-bottom:3px}
+.ref-guide:hover{color:var(--gold2)}
 .ref-pct{margin-left:auto;flex-shrink:0;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--gold)}
 
 /* PROCESS */
@@ -706,6 +708,7 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
 <li class="ref-feat"><div class="ref-dot"></div><div><div class="ref-ft" data-i18n="ref.f3.title">Investitionsabzug (DIC)</div><div class="ref-fd" data-i18n="ref.f3.desc">Allgemeiner Satz von 25% auf Investitionen in neues Anlagevermögen, begrenzt auf einen Teil der Steuerschuld; andere Kategorien mit erhöhten Sätzen.</div></div><div class="ref-pct">25%</div></li>
 <li class="ref-feat"><div class="ref-dot"></div><div><div class="ref-ft" data-i18n="ref.f4.title">IGIC vs MwSt</div><div class="ref-fd" data-i18n="ref.f4.desc">Allgemeiner Satz von 7% gegenüber 21% auf dem spanischen Festland. Spezialisierte Verwaltung aller Besonderheiten.</div></div><div class="ref-pct">7%</div></li>
 </ul>
+<a class="ref-guide" data-i18n="ref.guide" href="/fiscalidad-canarias/">Ausführlicher Leitfaden zur Besteuerung auf den Kanaren (Spanisch) →</a>
 </div>
 </section>
 <!-- PROCESO -->
@@ -833,7 +836,7 @@ const T = {
     'ref.f1.title':'Zona Especial Canaria (ZEC)','ref.f1.desc':'Tipo del 4% en IS. Uno de los regímenes más ventajosos de la UE.',
     'ref.f2.title':'Reserva para Inversiones (RIC)','ref.f2.desc':'Reducción de hasta el 90% de los beneficios no distribuidos destinados a inversiones en Canarias.',
     'ref.f3.title':'Deducción por Inversiones (DIC)','ref.f3.desc':'Porcentaje general del 25% sobre inversiones en activos fijos nuevos, con límites sobre la cuota; otras modalidades, con tipos incrementados.',
-    'ref.f4.title':'IGIC vs IVA','ref.f4.desc':'Tipo general del 7% frente al 21% peninsular. Gestión especializada de todas sus particularidades.',
+    'ref.guide':'Guía completa de la fiscalidad en Canarias →','ref.f4.title':'IGIC vs IVA','ref.f4.desc':'Tipo general del 7% frente al 21% peninsular. Gestión especializada de todas sus particularidades.',
     'pr.label':'Cómo trabajamos','pr.title':'Un proceso claro<br><strong>y sin sorpresas</strong>',
     'pr.s1.title':'Consulta Inicial','pr.s1.desc':'Primera reunión gratuita para analizar tu situación fiscal. Sin compromisos. En tu idioma.',
     'pr.s2.title':'Diagnóstico','pr.s2.desc':'Análisis detallado de tu estructura e identificación de todas las oportunidades de optimización.',
@@ -878,7 +881,7 @@ const T = {
     'ref.f1.title':'Canary Islands Special Zone (ZEC)','ref.f1.desc':'4% corporation tax rate. One of the most advantageous regimes in the EU.',
     'ref.f2.title':'Investment Reserve (RIC)','ref.f2.desc':'Reduction of up to 90% on undistributed profits destined for investment in the Canary Islands.',
     'ref.f3.title':'Investment Deduction (DIC)','ref.f3.desc':'General rate of 25% on investments in new fixed assets, subject to limits on tax payable; other categories carry increased rates.',
-    'ref.f4.title':'IGIC vs VAT','ref.f4.desc':'General rate of 7% vs 21% on mainland Spain. Specialised management of all its particularities.',
+    'ref.guide':'Full guide to taxation in the Canary Islands (Spanish) →','ref.f4.title':'IGIC vs VAT','ref.f4.desc':'General rate of 7% vs 21% on mainland Spain. Specialised management of all its particularities.',
     'pr.label':'How we work','pr.title':'A clear process<br><strong>with no surprises</strong>',
     'pr.s1.title':'Initial Consultation','pr.s1.desc':'Free first meeting to analyse your current tax situation. No commitment. In your language.',
     'pr.s2.title':'Diagnosis','pr.s2.desc':'Detailed analysis of your structure and identification of all tax optimisation opportunities.',
@@ -923,7 +926,7 @@ const T = {
     'ref.f1.title':'Sonderwirtschaftszone (ZEC)','ref.f1.desc':'4% Körperschaftsteuersatz. Eines der vorteilhaftesten Regime in der EU.',
     'ref.f2.title':'Investitionsrücklage (RIC)','ref.f2.desc':'Reduzierung um bis zu 90% der nicht ausgeschütteten Gewinne für Investitionen auf den Kanarischen Inseln.',
     'ref.f3.title':'Investitionsabzug (DIC)','ref.f3.desc':'Allgemeiner Satz von 25% auf Investitionen in neues Anlagevermögen, begrenzt auf einen Teil der Steuerschuld; andere Kategorien mit erhöhten Sätzen.',
-    'ref.f4.title':'IGIC vs MwSt','ref.f4.desc':'Allgemeiner Satz von 7% gegenüber 21% auf dem spanischen Festland. Spezialisierte Verwaltung aller Besonderheiten.',
+    'ref.guide':'Ausführlicher Leitfaden zur Besteuerung auf den Kanaren (Spanisch) →','ref.f4.title':'IGIC vs MwSt','ref.f4.desc':'Allgemeiner Satz von 7% gegenüber 21% auf dem spanischen Festland. Spezialisierte Verwaltung aller Besonderheiten.',
     'pr.label':'Wie wir arbeiten','pr.title':'Ein klarer Prozess<br><strong>ohne Überraschungen</strong>',
     'pr.s1.title':'Erstgespräch','pr.s1.desc':'Kostenloses erstes Treffen zur Analyse Ihrer aktuellen Steuersituation. Unverbindlich. In Ihrer Sprache.',
     'pr.s2.title':'Diagnose','pr.s2.desc':'Detaillierte Analyse Ihrer Struktur und Identifizierung aller Optimierungsmöglichkeiten.',
@@ -968,7 +971,7 @@ const T = {
     'ref.f1.title':'Zona Speciale Canaria (ZEC)','ref.f1.desc':'Aliquota dell\'imposta sulle società al 4%. Uno dei regimi più vantaggiosi dell\'UE.',
     'ref.f2.title':'Riserva per Investimenti (RIC)','ref.f2.desc':'Riduzione fino al 90% degli utili non distribuiti destinati a investimenti nelle Isole Canarie.',
     'ref.f3.title':'Deduzione per Investimenti (DIC)','ref.f3.desc':'Aliquota generale del 25% sugli investimenti in nuovi beni strumentali, con limiti sulla quota d\'imposta; altre categorie con aliquote maggiorate.',
-    'ref.f4.title':'IGIC vs IVA','ref.f4.desc':'Aliquota generale del 7% rispetto al 21% della penisola. Gestione specializzata di tutte le sue particolarità.',
+    'ref.guide':'Guida completa alla fiscalità delle Canarie (in spagnolo) →','ref.f4.title':'IGIC vs IVA','ref.f4.desc':'Aliquota generale del 7% rispetto al 21% della penisola. Gestione specializzata di tutte le sue particolarità.',
     'pr.label':'Come lavoriamo','pr.title':'Un processo chiaro<br><strong>senza sorprese</strong>',
     'pr.s1.title':'Consulenza Iniziale','pr.s1.desc':'Primo incontro gratuito per analizzare la vostra situazione fiscale. Senza impegno. Nella vostra lingua.',
     'pr.s2.title':'Diagnosi','pr.s2.desc':'Analisi dettagliata della vostra struttura e identificazione di tutte le opportunità di ottimizzazione fiscale.',
@@ -1013,7 +1016,7 @@ const T = {
     'ref.f1.title':'Zone Spéciale Canarienne (ZEC)','ref.f1.desc':'Taux d\'imposition sur les sociétés de 4%. L\'un des régimes les plus avantageux de l\'UE.',
     'ref.f2.title':'Réserve pour Investissements (RIC)','ref.f2.desc':'Réduction jusqu\'à 90% des bénéfices non distribués destinés à des investissements aux Îles Canaries.',
     'ref.f3.title':'Déduction pour Investissements (DIC)','ref.f3.desc':'Taux général de 25% sur les investissements en actifs fixes neufs, dans la limite d\'une fraction de l\'impôt dû ; d\'autres catégories bénéficient de taux majorés.',
-    'ref.f4.title':'IGIC vs TVA','ref.f4.desc':'Taux général de 7% contre 21% en Espagne continentale. Gestion spécialisée de toutes ses particularités.',
+    'ref.guide':'Guide complet de la fiscalité aux Canaries (en espagnol) →','ref.f4.title':'IGIC vs TVA','ref.f4.desc':'Taux général de 7% contre 21% en Espagne continentale. Gestion spécialisée de toutes ses particularités.',
     'pr.label':'Comment nous travaillons','pr.title':'Un processus clair<br><strong>sans surprises</strong>',
     'pr.s1.title':'Consultation Initiale','pr.s1.desc':'Première réunion gratuite pour analyser votre situation fiscale. Sans engagement. Dans votre langue.',
     'pr.s2.title':'Diagnostic','pr.s2.desc':'Analyse détaillée de votre structure et identification de toutes les opportunités d\'optimisation fiscale.',
