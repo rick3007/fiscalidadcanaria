@@ -22,7 +22,7 @@ LANGS = {
         'articles': [
             {
                 'slug': 'zec-canary-islands-special-zone',
-                'notice': '<strong>ZEC window open until 31 December 2026.</strong> Under current legislation, a new entity only accesses the ZEC regime if its registration in the Official Register of ZEC Entities is <strong>expressly authorised</strong> before that date (art. 29.2 of Law 19/1994, linked to Regulation (EU) 651/2014). Filing the application is not enough: the ZEC Consortium has two months to decide and silence means rejection (art. 41). If you are considering a ZEC entity, now is the time to start. <em>Updated 10 December 2026.</em>',
+                'notice': '<strong>ZEC window open until 31 December 2026.</strong> Under current legislation, a new entity only accesses the ZEC regime if its registration in the Official Register of ZEC Entities is <strong>expressly authorised</strong> before that date (art. 29.2 of Law 19/1994, linked to Regulation (EU) 651/2014). Filing the application is not enough: the ZEC Consortium has two months to decide and silence means rejection (art. 41). If you are considering a ZEC entity, now is the time to start. <a href="/en/zec-company-setup-canary-islands/">Step-by-step set-up guide →</a> <em>Updated 10 December 2026.</em>',
                 'modified': '2026-12-10',
                 'tag': 'Canary Islands Tax Regime',
                 'title': 'ZEC Canary Islands Special Zone: what it is and how it works in 2026',
