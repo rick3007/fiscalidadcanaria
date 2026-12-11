@@ -109,7 +109,7 @@ for lang, meta in META.items():
             el.append(BeautifulSoup(str(val), 'html.parser'))
 
     # Set correct active lang button
-    for btn in soup.find_all('button', class_='lang-btn'):
+    for btn in soup.find_all(['a', 'button'], class_='lang-btn'):
         if btn.get_text(strip=True) == lang.upper():
             btn['class'] = ['lang-btn', 'active']
         else:

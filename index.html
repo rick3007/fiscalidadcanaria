@@ -232,6 +232,7 @@ nav.scrolled{padding:14px 48px;background:rgba(4,6,13,.92);backdrop-filter:blur(
   padding:7px 11px;background:transparent;color:var(--muted);
   border:none;cursor:none;transition:all .3s;font-family:'Inter',sans-serif;
 }
+.lang-btn{text-decoration:none;display:inline-block}
 .lang-btn.active{background:var(--gold);color:var(--bg);font-weight:600}
 .lang-btn:not(.active):hover{color:var(--gold);background:rgba(201,168,76,.06)}
 
@@ -600,11 +601,11 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
   </ul>
   <div class="nav-right">
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('es')">ES</button>
-      <button class="lang-btn" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('de')">DE</button>
-      <button class="lang-btn" onclick="setLang('it')">IT</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <a class="lang-btn active" href="/" hreflang="es" lang="es">ES</a>
+      <a class="lang-btn" href="/en/" hreflang="en" lang="en">EN</a>
+      <a class="lang-btn" href="/de/" hreflang="de" lang="de">DE</a>
+      <a class="lang-btn" href="/it/" hreflang="it" lang="it">IT</a>
+      <a class="lang-btn" href="/fr/" hreflang="fr" lang="fr">FR</a>
     </div>
     <button type="button" class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
@@ -1069,6 +1070,9 @@ let currentLang='es';
 
 function setLang(lang){
   if(lang===currentLang)return;
+  /* Cada idioma tiene su propia URL: se navega a ella en lugar de traducir en la misma página */
+  var LP={es:'/',en:'/en/',de:'/de/',it:'/it/',fr:'/fr/'};
+  if(LP[lang]){location.href=LP[lang]+location.hash;return;}
   currentLang=lang;
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===lang.toUpperCase()));
   document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -1469,6 +1473,10 @@ body.legal-open #fc-chat-btn,body.legal-open #fc-chat-panel{display:none}
     '@media (prefers-reduced-motion:reduce){.fc-dots i{animation:none;opacity:.7}}' +
     '#fc-chat-disclaimer{font-size:10.5px;line-height:1.4;color:var(--muted,#6a7d9a);padding:8px 16px 0;text-align:center}' +
     '#fc-chat-disclaimer a{color:var(--gold,#c9a84c);text-decoration:underline}' +
+    '.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px 34px}' +
+    '.fc-chip{background:transparent;border:1px solid rgba(201,168,76,.4);color:var(--gold,#c9a84c);font:500 12px/1.3 "Inter",sans-serif;padding:7px 11px;border-radius:14px;cursor:pointer;text-align:left;text-decoration:none}' +
+    '.fc-chip:hover{background:rgba(201,168,76,.12);text-decoration:none}' +
+    '#fc-chat-btn .fc-online{display:none}' +
     '#fc-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border,rgba(201,168,76,.12))}' +
     '#fc-chat-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border,rgba(201,168,76,.12));border-radius:10px;padding:9px 12px;color:var(--text,#f0ede8);font-size:13.5px;font-family:inherit;resize:none}' +
     '#fc-chat-input:focus{outline:none;border-color:var(--gold,#c9a84c)}' +
@@ -1483,15 +1491,35 @@ body.legal-open #fc-chat-btn,body.legal-open #fc-chat-panel{display:none}
 
   var AVATAR = '<span class="fc-av-wrap"><img class="fc-av" src="/images/assistant-avatar-animated.svg" alt="" width="40" height="40"><span class="fc-online"></span></span>';
 
+  var CL = (typeof currentLang === 'string' && currentLang) || (document.documentElement.lang || 'es').slice(0,2);
+  var CI = {
+    es:{small:'ASISTENTE IA',main:'Pregúntame',aria:'Abrir asistente IA de Fiscalidad Canaria',ph:'Escribe tu pregunta…',send:'Enviar',
+        hi:'¡Hola! Soy el asistente virtual (IA) de Fiscalidad Canaria, marca comercial de Alfisco Canaria, S.L. Pregúntame sobre ZEC, RIC, IGIC, IRPF o cualquier duda sobre el despacho.',
+        q:['¿Puedo acogerme a la ZEC?','¿Qué plazo queda para la ZEC?','¿Cómo funciona la RIC?'],book:'Quiero una consulta con el despacho →'},
+    en:{small:'AI ASSISTANT',main:'Ask me',aria:'Open the Fiscalidad Canaria AI assistant',ph:'Type your question…',send:'Send',
+        hi:'Hello! I am the AI virtual assistant of Fiscalidad Canaria, a trade name of Alfisco Canaria, S.L. Ask me about the ZEC, RIC, IGIC, personal income tax or the firm.',
+        q:['Can my company join the ZEC?','What is the ZEC deadline?','How does the RIC work?'],book:'I would like a consultation →'},
+    de:{small:'KI-ASSISTENT',main:'Fragen Sie mich',aria:'KI-Assistenten von Fiscalidad Canaria öffnen',ph:'Ihre Frage…',send:'Senden',
+        hi:'Hallo! Ich bin der virtuelle KI-Assistent von Fiscalidad Canaria, einer Marke der Alfisco Canaria, S.L. Fragen Sie mich zu ZEC, RIC, IGIC, Einkommensteuer oder zur Kanzlei.',
+        q:['Kann ich die ZEC nutzen?','Welche Frist gilt für die ZEC?','Wie funktioniert die RIC?'],book:'Ich möchte ein Beratungsgespräch →'},
+    it:{small:'ASSISTENTE IA',main:'Chiedimi',aria:'Apri l’assistente IA di Fiscalidad Canaria',ph:'Scrivi la tua domanda…',send:'Invia',
+        hi:'Ciao! Sono l’assistente virtuale (IA) di Fiscalidad Canaria, marchio commerciale di Alfisco Canaria, S.L. Chiedimi di ZEC, RIC, IGIC, imposte sul reddito o dello studio.',
+        q:['Posso accedere alla ZEC?','Qual è la scadenza per la ZEC?','Come funziona la RIC?'],book:'Vorrei una consulenza →'},
+    fr:{small:'ASSISTANT IA',main:'Posez-moi',aria:'Ouvrir l’assistant IA de Fiscalidad Canaria',ph:'Votre question…',send:'Envoyer',
+        hi:'Bonjour ! Je suis l’assistant virtuel (IA) de Fiscalidad Canaria, nom commercial d’Alfisco Canaria, S.L. Posez-moi vos questions sur la ZEC, la RIC, l’IGIC, l’impôt sur le revenu ou le cabinet.',
+        q:['Puis-je bénéficier de la ZEC ?','Quel est le délai pour la ZEC ?','Comment fonctionne la RIC ?'],book:'Je souhaite une consultation →'}
+  };
+  var C = CI[CL] || CI.es;
+
   root.innerHTML =
-    '<button id="fc-chat-btn" aria-label="Abrir asistente IA de Fiscalidad Canaria">' + AVATAR +
-      '<span id="fc-chat-btn-label"><small>ASISTENTE IA</small>Pregúntame</span>' +
+    '<button id="fc-chat-btn" aria-label="' + C.aria + '">' + AVATAR +
+      '<span id="fc-chat-btn-label"><small>' + C.small + '</small>' + C.main + '</span>' +
     '</button>' +
     '<div id="fc-chat-panel">' +
       '<div id="fc-chat-head"><div id="fc-chat-head-title"><div id="fc-chat-head-icon"><img src="/images/assistant-avatar-animated.svg" alt="" width="36" height="36"></div><div><strong>Fiscalidad Canaria</strong><span>' + SPARK_ICON_SMALL.replace('fill="#04060d"', 'fill="#c9a84c"').replace('width="15" height="15"', 'width="10" height="10"') + ' Asistente IA</span></div></div><button id="fc-chat-close" aria-label="Cerrar">✕</button></div>' +
       '<div id="fc-chat-msgs"></div>' +
       '<div id="fc-chat-disclaimer">Respuestas generadas por IA, orientativas y pueden contener errores. Para tu caso concreto, confírmalo con nuestro equipo. No incluyas datos sensibles: al enviar un mensaje consientes su tratamiento por nuestros proveedores (Anthropic y Vercel), con transferencia a EE. UU. <a href="#" id="fc-chat-privacy">Política de privacidad</a></div>' +
-      '<form id="fc-chat-form"><textarea id="fc-chat-input" rows="1" placeholder="Escribe tu pregunta…"></textarea><button id="fc-chat-send" type="submit">Enviar</button></form>' +
+      '<form id="fc-chat-form"><textarea id="fc-chat-input" rows="1" placeholder="' + C.ph + '"></textarea><button id="fc-chat-send" type="submit">' + C.send + '</button></form>' +
     '</div>';
 
   var btn = document.getElementById('fc-chat-btn');
@@ -1508,7 +1536,8 @@ body.legal-open #fc-chat-btn,body.legal-open #fc-chat-panel{display:none}
     panel.classList.toggle('open');
     if (!opened) {
       opened = true;
-      addBubble('bot', '¡Hola! Soy el asistente virtual (IA) de Fiscalidad Canaria, marca comercial de Alfisco Canaria, S.L. Pregúntame sobre ZEC, RIC, IGIC, IRPF o cualquier duda sobre el despacho.');
+      addBubble('bot', C.hi);
+      addChips();
     }
   });
   document.getElementById('fc-chat-close').addEventListener('click', function(){
@@ -1556,6 +1585,19 @@ body.legal-open #fc-chat-btn,body.legal-open #fc-chat-panel{display:none}
     dots.setAttribute('role', 'status'); dots.setAttribute('aria-label', 'Escribiendo');
     for (var i = 0; i < 3; i++) dots.appendChild(document.createElement('i'));
     el.appendChild(dots);
+  }
+
+  // Suggested starter questions and a direct link to the contact page
+  function addChips(){
+    var box = document.createElement('div'); box.className = 'fc-chips';
+    C.q.forEach(function(q){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fc-chip'; b.textContent = q;
+      b.addEventListener('click', function(){ box.remove(); input.value = q; form.requestSubmit(); });
+      box.appendChild(b);
+    });
+    var a = document.createElement('a'); a.className = 'fc-chip'; a.href = '/contacto/'; a.textContent = C.book;
+    box.appendChild(a);
+    msgsEl.appendChild(box);
   }
 
   function addBubble(role, text){
