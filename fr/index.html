@@ -194,12 +194,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none}
 
 /* PRELOADER */
-#preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .8s,visibility .8s}
-#preloader.hide{opacity:0;visibility:hidden}
-.pre-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:6px;color:var(--gold);clip-path:inset(0 100% 0 0);animation:clipReveal 1.2s cubic-bezier(.77,0,.18,1) .3s forwards}
 @keyframes clipReveal{to{clip-path:inset(0 0% 0 0)}}
-.pre-bar{width:220px;height:1px;background:rgba(255,255,255,0.08);overflow:hidden}
-.pre-bar::after{content:'';display:block;height:1px;background:var(--gold);transform:translateX(-100%);animation:barFill 1.5s ease .5s forwards}
 @keyframes barFill{to{transform:translateX(0)}}
 
 /* CURSOR */
@@ -554,7 +549,7 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
   .process-step:last-child{border-bottom:none}
   .ps-dot{display:none}
   .form-row{grid-template-columns:1fr}
-  footer{flex-direction:column;gap:16px;text-align:center;padding:32px 20px}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:32px 20px 120px}
   .ref-feat{flex-wrap:wrap}
   .ref-pct{font-size:22px}
   .ticker{display:none}
@@ -567,7 +562,6 @@ footer{border-top:1px solid var(--border);padding:44px 64px;display:flex;align-i
 </style>
 </head>
 <body>
-<div id="preloader"><div class="pre-logo">FISCALIDAD CANARIA</div><div class="pre-bar"></div></div>
 <div class="c-dot" id="cDot"></div>
 <div class="c-ring" id="cRing"></div>
 <!-- MOBILE MENU -->
@@ -1065,26 +1059,19 @@ function setLang(lang){
   },300);
 }
 
-/* ── PRELOADER ── */
-(function(){
-  var seen=false;try{seen=sessionStorage.getItem('fcPre')==='1';sessionStorage.setItem('fcPre','1')}catch(e){}
-  var pre=document.getElementById('preloader');
-  if(seen){pre.style.transition='none';pre.classList.add('hide');}
-  var done=false;function go(){if(done)return;done=true;pre.classList.add('hide');startHero();}
-  window.addEventListener('DOMContentLoaded',function(){setTimeout(go,seen?0:600)});
-  setTimeout(go,seen?50:1200);
-})();
+/* Sin precargador: el contenido se muestra al instante y la entrada del hero es breve */
+startHero();
 /* Banda de ventana ZEC: se oculta automáticamente al cerrarse el plazo */
 (function(){var w=document.getElementById('zecWindow');if(w&&Date.now()>Date.UTC(2026,11,31,23,0,0))w.style.display='none';})();
 
 function startHero(){
   document.getElementById('heroBadge').classList.add('in');
-  setTimeout(()=>document.getElementById('l1').classList.add('in'),200);
-  setTimeout(()=>document.getElementById('l2').classList.add('in'),380);
-  setTimeout(()=>document.getElementById('l3').classList.add('in'),560);
-  setTimeout(()=>document.getElementById('heroSub').classList.add('in'),750);
-  setTimeout(()=>document.getElementById('heroActions').classList.add('in'),950);
-  setTimeout(()=>document.getElementById('heroTrust').classList.add('in'),1150);
+  document.getElementById('l1').classList.add('in');
+  setTimeout(()=>document.getElementById('l2').classList.add('in'),60);
+  setTimeout(()=>document.getElementById('l3').classList.add('in'),120);
+  setTimeout(()=>document.getElementById('heroSub').classList.add('in'),180);
+  setTimeout(()=>document.getElementById('heroActions').classList.add('in'),240);
+  setTimeout(()=>document.getElementById('heroTrust').classList.add('in'),300);
 }
 
 /* ── CURSOR ── */
@@ -1244,8 +1231,8 @@ function loadAnalytics(){
     <a href="#" onclick="openLegal('modalPrivacidad');return false" style="color:var(--gold);text-decoration:underline">Política de Privacidad</a>.
   </p>
 <div style="display:flex;gap:12px;flex-shrink:0">
-<button onclick="rejectCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;background:transparent;color:#7a8ba8;border:1px solid rgba(255,255,255,0.1);cursor:pointer;font-family:'Inter',sans-serif;transition:all .3s">Solo necesarias</button>
-<button onclick="acceptCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 24px;background:var(--gold);color:#04060d;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600">Aceptar</button>
+<button onclick="rejectCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;min-width:150px;background:transparent;color:#c9a84c;border:1px solid #c9a84c;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600">Solo necesarias</button>
+<button onclick="acceptCookies()" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;min-width:150px;background:transparent;color:#c9a84c;border:1px solid #c9a84c;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600">Aceptar</button>
 </div>
 </div>
 <!-- ── MODAL ESTILOS ── -->
