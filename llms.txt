@@ -16,6 +16,7 @@ Los contenidos del blog son información general y no constituyen asesoramiento 
 
 ## Guías principales
 
+- [Fiscalidad en Canarias: guía completa del REF](https://fiscalidadcanaria.com/fiscalidad-canarias/): IGIC, ZEC, RIC, DIC y bonificación por producción; requisitos, límites e incompatibilidades.
 - [ZEC Zona Especial Canaria: requisitos, plazo y tipo del 4 %](https://fiscalidadcanaria.com/blog/zec-zona-especial-canaria/): requisitos de inversión y empleo, límites de base imponible, procedimiento de autorización y ventana hasta el 31/12/2026.
 - [RIC Reserva para Inversiones en Canarias](https://fiscalidadcanaria.com/blog/ric-reserva-inversiones-canarias/): dotación, plazos, inversiones aptas, incompatibilidad con la DIC e incumplimientos.
 - [IGIC vs IVA](https://fiscalidadcanaria.com/blog/igic-vs-iva/): diferencias entre el impuesto indirecto canario y el IVA.
